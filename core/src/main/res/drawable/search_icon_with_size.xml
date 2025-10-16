@@ -3,8 +3,7 @@
     <item
         android:width="64dp"
         android:height="64dp"
-        android:gravity="center_vertical|center_horizontal"
-        >
+        android:gravity="center">
         <bitmap
             android:src="@drawable/icon_search"
             android:gravity="center" />

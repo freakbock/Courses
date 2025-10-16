@@ -18,22 +18,40 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <EditText
-            android:id="@+id/search_edittext"
+        <FrameLayout
             android:layout_width="0dp"
             android:layout_height="56dp"
             android:layout_weight="1"
-            android:background="@drawable/circle_darkgray"
-            android:drawableStart="@drawable/search_icon_with_size"
-            android:drawablePadding="8dp"
-            android:hint="Поиск курсов..."
-            android:textColorHint="@color/whiteOpacity" />
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/circle_button_darkgray">
+
+            <ImageView
+                android:id="@+id/search_icon"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center_vertical|start"
+                android:layout_marginStart="8dp"
+                android:src="@drawable/search_icon_with_size"
+                android:scaleType="fitCenter" />
+
+            <EditText
+                android:id="@+id/search_edittext"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginStart="48dp"
+                android:layout_marginEnd="16dp"
+                android:background="@android:color/transparent"
+                android:hint="Поиск курсов..."
+                android:textColorHint="@color/whiteOpacity"
+                android:gravity="center_vertical" />
+
+        </FrameLayout>
 
         <ImageButton
             android:id="@+id/filter_button"
             android:layout_width="56dp"
             android:layout_height="56dp"
-            android:background="@drawable/circle_darkgray"
+            android:background="@drawable/circle_button_darkgray"
             android:src="@drawable/icon_filter" />
 
     </LinearLayout>
@@ -57,9 +75,9 @@
         android:id="@+id/courses_recyclerview"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="10dp"
-        android:layout_marginEnd="16dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

@@ -1,39 +1,39 @@
 package com.example.data.repository
 
-import com.example.data.api.CoursesApi
+import com.example.data.datasource.CoursesApiDataSource
+import com.example.data.datasource.CoursesDbDataSource
 import com.example.data.mappers.CourseMapper
-import com.example.database.dao.CourseDao
-import com.example.database.entity.FavoriteCourseEntity
 import com.example.domain.model.Course
 import com.example.domain.repository.CoursesRepository
 
 class CoursesRepositoryImpl(
-    private val api: CoursesApi,
-    private val dao: CourseDao
+    private val apiDataSource: CoursesApiDataSource,
+    private val dbDataSource: CoursesDbDataSource
 ) : CoursesRepository {
 
-    private val coursesUrl = "courses"
-
     override suspend fun getCourses(): List<Course> {
-        val response = api.getCourses(coursesUrl)
-        return response.courses.map { CourseMapper.fromDto(it) }
+        val response = apiDataSource.getCourses()
+        val favoriteIds = dbDataSource.getAllFavorites()
+        
+        return response.courses.map { dto ->
+            val course = CourseMapper.fromDto(dto)
+            course.copy(hasLike = favoriteIds.contains(course.id))
+        }
     }
 
     override suspend fun addFavorite(id: String) {
-        dao.insert(FavoriteCourseEntity(id))
+        dbDataSource.addFavorite(id)
     }
 
     override suspend fun removeFavorite(id: String) {
-        dao.remove(id)
+        dbDataSource.removeFavorite(id)
     }
 
     override suspend fun getFavoriteCourses(): List<Course> {
-        val favorites = dao.getAllFavorites().map { it.courseId }
+        val favorites = dbDataSource.getAllFavorites()
+        val response = apiDataSource.getCourses()
 
-        val response = api.getCourses(coursesUrl)
-        val apiCourses = response.courses
-
-        return apiCourses
+        return response.courses
             .filter { favorites.contains(it.id) }
             .map { dto -> CourseMapper.fromDto(dto).copy(hasLike = true) }
     }

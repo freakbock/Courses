@@ -33,14 +33,6 @@ android {
 }
 
 dependencies {
-
-    implementation("io.insert-koin:koin-core-jvm:3.5.3")
-    implementation("io.insert-koin:koin-android:3.5.3")
-
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.appcompat)
-    implementation(libs.material)
+    implementation("io.insert-koin:koin-core:3.5.3")
     testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
 }

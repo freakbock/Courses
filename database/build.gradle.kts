@@ -34,8 +34,9 @@ android {
 }
 
 dependencies {
-
-    implementation("io.insert-koin:koin-core-jvm:3.5.3")
+    implementation(project(":core"))
+    
+    implementation("io.insert-koin:koin-core:3.5.3")
     implementation("io.insert-koin:koin-android:3.5.3")
     implementation ("androidx.room:room-ktx:2.7.2")
     implementation("androidx.room:room-runtime:2.7.2")

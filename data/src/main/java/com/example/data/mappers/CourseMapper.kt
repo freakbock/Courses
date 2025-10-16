@@ -16,7 +16,7 @@ object CourseMapper {
             price = dto.price.replace(" ", "").toDoubleOrNull() ?: 0.0,
             rate = dto.rate,
             startDate = parseDate(dto.startDate),
-            hasLike = dto.hasLike,
+            hasLike = false, // Будет переопределено в репозитории
             publishDate = parseDate(dto.publishDate)
         )
     }

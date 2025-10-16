@@ -3,11 +3,14 @@ package com.example.presentation.ui.home
 
 import androidx.lifecycle.*
 import com.example.domain.model.Course
-import com.example.domain.repository.CoursesRepository
 import com.example.domain.usecase.GetCoursesUseCase
+import com.example.domain.usecase.ToggleFavoriteUseCase
 import kotlinx.coroutines.launch
 
-class HomeViewModel(private val repository: CoursesRepository) : ViewModel() {
+class HomeViewModel(
+    private val getCoursesUseCase: GetCoursesUseCase,
+    private val toggleFavoriteUseCase: ToggleFavoriteUseCase
+) : ViewModel() {
 
     private val _courses = MutableLiveData<List<Course>>()
     val courses: LiveData<List<Course>> = _courses
@@ -27,11 +30,7 @@ class HomeViewModel(private val repository: CoursesRepository) : ViewModel() {
                 val course = currentList[index]
                 val isFavorite = course.hasLike
 
-                if (isFavorite) {
-                    repository.removeFavorite(courseId)
-                } else {
-                    repository.addFavorite(courseId)
-                }
+                toggleFavoriteUseCase.execute(courseId, isFavorite)
 
                 currentList[index] = course.copy(hasLike = !isFavorite)
                 _courses.value = currentList
@@ -41,9 +40,14 @@ class HomeViewModel(private val repository: CoursesRepository) : ViewModel() {
 
     fun loadCourses() {
         viewModelScope.launch {
-            val loaded = repository.getCourses()
-            currentCourses = loaded // ← ЭТОГО НЕ ХВАТАЛО
-            _courses.value = loaded
+            try {
+                val loaded = getCoursesUseCase()
+                currentCourses = loaded
+                _courses.value = loaded
+            } catch (e: Exception) {
+                // В случае ошибки показываем пустой список
+                _courses.value = emptyList()
+            }
         }
     }
 

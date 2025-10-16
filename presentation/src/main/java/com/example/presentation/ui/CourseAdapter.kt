@@ -8,6 +8,10 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.domain.model.Course
 import com.example.presentation.R
+import java.text.DecimalFormat
+import java.text.DecimalFormatSymbols
+import java.text.SimpleDateFormat
+import java.util.Locale
 
 class CourseAdapter(
     private val onFavoriteClick: (Course) -> Unit
@@ -37,9 +41,16 @@ class CourseAdapter(
         fun bind(course: Course) {
             titleText.text = course.title
             descriptionText.text = course.text
-            priceText.text = course.price.toString() + "₽"
+
+            val symbols = DecimalFormatSymbols(Locale("ru"))
+            symbols.groupingSeparator = ' '
+            val priceFormatter = DecimalFormat("#,###", symbols)
+            priceText.text = priceFormatter.format(course.price.toInt()) + " ₽"
             rateText.text = course.rate.toString()
-            startDateText.text = course.startDate.toString()
+
+            val startDateFormatter = SimpleDateFormat("d MMMM yyyy", Locale("ru"))
+            startDateText.text = startDateFormatter.format(course.startDate).toString()
+
             hasLike.setImageResource(
                 if (course.hasLike) com.example.core.R.drawable.favorite_green
                 else com.example.core.R.drawable.favorite_white

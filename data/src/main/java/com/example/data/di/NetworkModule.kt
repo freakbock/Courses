@@ -1,10 +1,9 @@
-import org.koin.dsl.module
-import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
+package com.example.data.di
+
 import com.example.data.api.CoursesApi
 import com.example.data.api.JsonCoursesApi
 import org.koin.android.ext.koin.androidContext
-
+import org.koin.dsl.module
 
 val networkModule = module {
     single<CoursesApi> {
@@ -16,3 +15,4 @@ val networkModule = module {
 //            .create(CoursesApi::class.java)
     }
 }
+
